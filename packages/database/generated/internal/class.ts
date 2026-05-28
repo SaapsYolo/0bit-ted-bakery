@@ -17,8 +17,8 @@ import type * as Prisma from "./prismaNamespace.js"
 
 const config: runtime.GetPrismaClientConfig = {
   "previewFeatures": [],
-  "clientVersion": "7.7.0",
-  "engineVersion": "75cbdc1eb7150937890ad5465d861175c6624711",
+  "clientVersion": "7.8.0",
+  "engineVersion": "3c6e192761c0362d496ed980de936e2f3cebcd3a",
   "activeProvider": "postgresql",
   "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nenum Role {\n  SUPER_ADMIN\n  ADMIN\n  MANAGER\n  USER\n}\n\nenum AccountStatus {\n  PENDING\n  ACTIVE\n  SUSPENDED\n  DELETED\n}\n\nenum RegistrationMode {\n  INVITE_ONLY\n  SELF_REGISTER\n  SELF_REGISTER_AUTO\n}\n\nmodel User {\n  id            String        @id @default(cuid())\n  email         String        @unique\n  password      String\n  role          Role          @default(USER)\n  accountStatus AccountStatus @default(PENDING)\n\n  firstName            String?\n  lastName             String?\n  displayName          String?\n  avatarUrl            String?\n  phone                String?\n  verificationCode     String?\n  verificationExpires  DateTime?\n  passwordResetToken   String?\n  passwordResetExpires DateTime?\n  lastActiveAt         DateTime?\n\n  city        String?\n  country     String?\n  language    String?\n  dateOfBirth DateTime?\n\n  googleId           String? @unique\n  googleRefreshToken String?\n\n  invitedById   String?\n  invitedBy     User?          @relation(\"UserInvites\", fields: [invitedById], references: [id])\n  invitees      User[]         @relation(\"UserInvites\")\n  auditLogs     AuditLog[]\n  notifications Notification[]\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@index([email])\n  @@index([role])\n  @@index([googleId])\n}\n\nmodel AuditLog {\n  id        String   @id @default(cuid())\n  userId    String\n  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n  action    String\n  meta      Json?\n  ip        String?\n  userAgent String?\n  createdAt DateTime @default(now())\n\n  @@index([userId])\n  @@index([createdAt])\n}\n\nmodel Notification {\n  id        String   @id @default(cuid())\n  userId    String\n  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n  title     String\n  body      String\n  read      Boolean  @default(false)\n  link      String?\n  createdAt DateTime @default(now())\n\n  @@index([userId])\n  @@index([userId, read])\n}\n\nmodel SystemSetting {\n  id        String   @id @default(cuid())\n  key       String   @unique\n  value     String\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n}\n",
   "runtimeDataModel": {
@@ -180,7 +180,7 @@ export interface PrismaClient<
    * 
    * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
-  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
+  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => runtime.Types.Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<R>
 
