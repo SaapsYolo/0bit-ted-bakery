@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import apiClient from "@/api/client";
+import { CreditCard } from "lucide-react";
 
 function displayName(u: any) {
   return u?.displayName || [u?.firstName, u?.lastName].filter(Boolean).join(" ") || u?.email || "—";
@@ -83,7 +84,7 @@ export function AdminOverviewPage() {
       {(s?.outstandingCount ?? 0) > 0 && (
         <div style={{ padding: "12px 18px", background: "rgba(245,158,11,0.06)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: "var(--radius-lg)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ fontSize: "13px", fontWeight: 600, color: "#f59e0b" }}>
-            💳 {s.outstandingCount} outstanding invoice{s.outstandingCount > 1 ? "s" : ""} — ZAR {s.outstandingAmount.toLocaleString()} unpaid
+            <CreditCard size={14} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />{s.outstandingCount} outstanding invoice{s.outstandingCount > 1 ? "s" : ""} — ZAR {s.outstandingAmount.toLocaleString()} unpaid
           </p>
           <button onClick={() => router.push("/admin/invoices")} style={{ padding: "5px 14px", fontSize: "12px", fontWeight: 600, background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: "var(--radius-sm)", cursor: "pointer", color: "#f59e0b" }}>
             View invoices

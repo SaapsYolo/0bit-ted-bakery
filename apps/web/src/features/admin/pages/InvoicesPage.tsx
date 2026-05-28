@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import apiClient from "@/api/client";
+import { AlertTriangle, CheckCircle } from "lucide-react";
 
 const STATUS_STYLE: Record<string, { bg: string; color: string; label: string }> = {
   DRAFT:     { bg: "rgba(148,163,184,0.1)", color: "#94a3b8", label: "Draft"     },
@@ -150,8 +151,8 @@ export function AdminInvoicesPage() {
 
                   {/* Dates */}
                   <div style={{ textAlign: "right", flexShrink: 0 }}>
-                    {inv.dueDate && <p style={{ fontSize: "11px", color: isOverdue ? "#ef4444" : "var(--color-text-muted)", fontWeight: isOverdue ? 600 : 400 }}>{isOverdue ? "⚠ " : ""}Due {new Date(inv.dueDate).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</p>}
-                    {inv.paidAt  && <p style={{ fontSize: "11px", color: "#22c55e" }}>✓ {new Date(inv.paidAt).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</p>}
+                    {inv.dueDate && <p style={{ fontSize: "11px", color: isOverdue ? "#ef4444" : "var(--color-text-muted)", fontWeight: isOverdue ? 600 : 400 }}>{isOverdue ? <AlertTriangle size={11} style={{ display: "inline", marginRight: "3px", verticalAlign: "middle" }} /> : null}Due {new Date(inv.dueDate).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</p>}
+                    {inv.paidAt  && <p style={{ fontSize: "11px", color: "#22c55e", display: "flex", alignItems: "center", gap: "3px" }}><CheckCircle size={11} />{new Date(inv.paidAt).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</p>}
                   </div>
 
                   {/* Status + actions */}

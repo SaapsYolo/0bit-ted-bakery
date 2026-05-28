@@ -4,8 +4,8 @@ import { AuthProvider } from "@/shared/context/AuthContext";
 import { ThemeProvider } from "@/shared/context/ThemeContext";
 
 export const metadata: Metadata = {
-  title: "O-Bit — Agency Platform",
-  description: "Project delivery operating system",
+  title: "Ted Bakery",
+  description: "Ted Bakery client portal",
 };
 
 export default function RootLayout({
